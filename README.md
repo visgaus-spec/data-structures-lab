@@ -1,31 +1,37 @@
-# Структуры данных и сортировки (Python)
+# Алгоритмы и структуры данных на Python
 
-Лабораторная работа: реализация структур данных и алгоритмов сортировки с нуля, тесты и CI.
+Каждая из девяти лабораторных работ находится в отдельной папке.
+В ней лежат реализация и тесты. Нажмите на название работы, чтобы открыть папку.
 
-## Что реализовано
+| Лабораторная работа | Реализация | Проверка | Что изучаем |
+|---|---|---|---|
+| [Динамический массив](dynamic_array/) | [dynamic_array.py](dynamic_array/dynamic_array.py) | [Тесты](dynamic_array/test_dynamic_array.py) | Увеличение и уменьшение ёмкости, вставка и удаление по индексу |
+| [Односвязный список](linked_list/) | [linked_list.py](linked_list/linked_list.py) | [Тесты](linked_list/test_linked_list.py) | Вставка, поиск, удаление и разворот списка |
+| [Дек](deque/) | [deque.py](deque/deque.py) | [Тесты](deque/test_deque.py) | Двусторонняя очередь на двусвязном списке |
+| [АВЛ-дерево](avl_tree/) | [avl_tree.py](avl_tree/avl_tree.py) | [Тесты](avl_tree/test_avl_tree.py) | Вставка, удаление, повороты и проверка баланса |
+| [Хеш-таблица](hash_table/) | [hash_table.py](hash_table/hash_table.py) | [Тесты](hash_table/test_hash_table.py) | Цепочки для разрешения коллизий и расширение таблицы |
+| [LRU-кеш](lru_cache/) | [lru_cache.py](lru_cache/lru_cache.py) | [Тесты](lru_cache/test_lru_cache.py) | Вытеснение записи, к которой дольше всего не обращались |
+| [Неориентированный граф](graph/) | [graph.py](graph/graph.py) | [Тесты](graph/test_graph.py) | Матрица смежности, чтение из файла и экспорт в DOT |
+| [Сортировка пузырьком](bubble_sort/) | [bubble_sort.py](bubble_sort/bubble_sort.py) | [Тесты](bubble_sort/test_bubble_sort.py) | Досрочный выход, если за проход не было обменов |
+| [Быстрая сортировка](quick_sort/) | [quick_sort.py](quick_sort/quick_sort.py) | [Тесты](quick_sort/test_quick_sort.py) | Разбиение Хоара с выбором медианы трёх элементов |
 
-| Модуль | Содержимое |
-|---|---|
-| `structures/dynamic_array.py` | Динамический массив (`DynamicArray`) с ростом/сжатием ёмкости |
-| `structures/linked_list.py` | Односвязный список (`LinkedList`) |
-| `structures/deque.py` | Дек (`Deque`) на двусвязном списке |
-| `structures/avl_tree.py` | АВЛ-дерево (`AVLTree`): вставка, удаление, поиск, повороты |
-| `structures/sorting.py` | `bubble_sort` (пузырьком) и `quick_sort` (быстрая) |
-| `structures/hash_table.py` | Хеш-таблица (`HashTable`) с цепочками и удвоением числа корзин |
-| `structures/lru_cache.py` | LRU-кеш (`LRUCache`) на базе словаря и кольцевого двусвязного списка |
-| `structures/graph.py` | Неориентированный граф (`Graph`), матрица смежности, чтение из файла и экспорт в DOT |
+## Запуск тестов
 
-## Запуск
+Из корня проекта на Python 3.10 или новее выполните
 
 ```bash
-pip install -r requirements.txt
-pytest -v
+python -m pip install -r requirements.txt
+python -m pytest -v
 ```
 
-## Пример
+Чтобы проверить только одну работу, передайте имя её папки. Например, для быстрой сортировки выполните `python -m pytest quick_sort -v`.
+
+## Использование в Python
 
 ```python
-from structures import DynamicArray, AVLTree, quick_sort
+from dynamic_array import DynamicArray
+from quick_sort import quick_sort
+from avl_tree import AVLTree
 
 a = DynamicArray([5, 2, 9])
 a.append(1)
@@ -34,6 +40,9 @@ print(quick_sort(a.to_list()))   # [1, 2, 5, 9]
 t = AVLTree([3, 1, 2])
 print(t.inorder(), t.height)     # [1, 2, 3] 2
 ```
+
+Пакет `structures` сохраняет прежние импорты и консольные команды.
+Код алгоритмов находится в папках лабораторных.
 
 ## Консольные примеры для Python 3.10 и новее
 
@@ -69,18 +78,14 @@ exit
 
 ### Граф
 
-Создайте файл `graph.txt` в UTF-8. В первой строке перечислите вершины,
-затем укажите по одному ребру на строку. Вершина D останется изолированной.
+В [примере](graph/graph.txt) первая строка задаёт вершины, следующие строки задают рёбра. Вершина D изолирована.
 
-```text
-A B C D
-A C
-B C
+```bash
+python -m structures graph graph/graph.txt --dot graph.dot
 ```
 
-Команда `python -m structures graph graph.txt --dot graph.dot` покажет матрицу
-смежности и сохранит граф для Graphviz. Чтобы вывести только матрицу,
-опустите `--dot graph.dot`.
+Команда выведет матрицу смежности и запишет граф в формате DOT.
+Для вывода одной матрицы опустите `--dot graph.dot`.
 
 ## CI
 
